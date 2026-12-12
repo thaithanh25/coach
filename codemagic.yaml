@@ -1,26 +1,37 @@
 workflows:
   android-apk:
     name: Squat Coach - Android APK
-    instance_type: linux_x2
-    max_build_duration: 30
+    instance_type: mac_mini_m2
+    max_build_duration: 60
     environment:
       flutter: stable
     scripts:
-      - name: Tạo project Flutter và chép code vào
+      - name: Tao project Flutter va chep code vao
         script: |
           flutter create --org com.example --project-name squat_coach --platforms=android build_app
           rm -rf build_app/lib
           cp -r lib build_app/lib
-      - name: Cài thư viện
+      - name: Cai thu vien
         script: |
           cd build_app
           flutter pub add camera google_mlkit_pose_detection flutter_tts
-      - name: Cấu hình quyền camera và minSdk
+      - name: Cau hinh quyen camera va minSdk
         script: |
           cd build_app
-          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/>\n    <application#' android/app/src/main/AndroidManifest.xml
-          sed -i 's#minSdk = flutter.minSdkVersion#minSdk = 24#' android/app/build.gradle.kts || true
-          sed -i 's#minSdkVersion flutter.minSdkVersion#minSdkVersion 24#' android/app/build.gradle || true
+          python3 - <<'PY'
+          import os
+          m = 'android/app/src/main/AndroidManifest.xml'
+          s = open(m).read()
+          if 'android.permission.CAMERA' not in s:
+              s = s.replace('<application', '<uses-permission android:name="android.permission.CAMERA"/>\n    <application', 1)
+              open(m, 'w').write(s)
+          for g in ['android/app/build.gradle.kts', 'android/app/build.gradle']:
+              if os.path.exists(g):
+                  t = open(g).read()
+                  t = t.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24')
+                  t = t.replace('minSdkVersion flutter.minSdkVersion', 'minSdkVersion 24')
+                  open(g, 'w').write(t)
+          PY
       - name: Build APK
         script: |
           cd build_app
