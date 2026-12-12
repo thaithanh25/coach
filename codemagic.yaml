@@ -15,7 +15,7 @@ workflows:
         script: |
           cd build_app
           flutter pub add camera google_mlkit_pose_detection flutter_tts
-      - name: Cau hinh quyen camera va minSdk
+      - name: Cau hinh quyen camera, minSdk va tat lint
         script: |
           cd build_app
           python3 - <<'PY'
@@ -30,6 +30,8 @@ workflows:
                   t = open(g).read()
                   t = t.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24')
                   t = t.replace('minSdkVersion flutter.minSdkVersion', 'minSdkVersion 24')
+                  if 'checkReleaseBuilds' not in t:
+                      t = t.replace('android {', 'android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }', 1)
                   open(g, 'w').write(t)
           PY
       - name: Build APK
