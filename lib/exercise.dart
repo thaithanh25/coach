@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/widgets.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
 /// Mức độ lời nhắc: tốt, đang tập, hoặc sai.
@@ -34,6 +35,8 @@ class ExerciseFeedback {
 /// Mỗi bài tập là một lớp kế thừa từ đây.
 abstract class ExerciseAnalyzer {
   String get name;
+  String get unit; // 'rep' hoặc 'giây'
+  IconData get icon;
   String get setupHint;
   int get target;
   ExerciseFeedback analyze(Pose pose);

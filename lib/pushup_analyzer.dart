@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/material.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
 import 'exercise.dart';
@@ -15,6 +16,10 @@ class PushUpAnalyzer implements ExerciseAnalyzer {
 
   @override
   String get name => 'CHỐNG ĐẨY';
+  @override
+  String get unit => 'rep';
+  @override
+  IconData get icon => Icons.fitness_center;
   @override
   String get setupHint => 'Đặt điện thoại ngang người, cách 1,5–2 mét';
   @override

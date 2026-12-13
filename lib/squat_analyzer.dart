@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/material.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
 import 'exercise.dart';
@@ -14,6 +15,10 @@ class SquatAnalyzer implements ExerciseAnalyzer {
 
   @override
   String get name => 'SQUAT';
+  @override
+  String get unit => 'rep';
+  @override
+  IconData get icon => Icons.airline_seat_legroom_extra;
   @override
   String get setupHint => 'Đứng nghiêng một bên, cách camera 2–3 mét';
   @override
